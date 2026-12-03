@@ -418,6 +418,7 @@ def main(argv=None):
         validate_operation(configuration, switch["alias"], arguments.operation)
 
     failures = []
+    results = []
     for switch in selected:
         runner = Switch(switch["alias"], configuration)
         context = {}
@@ -425,11 +426,18 @@ def main(argv=None):
             context["config_name"] = arguments.config_name
         try:
             runner.execute(arguments.operation, context)
+            results.append((switch["name"], None))
         except Exception as error:
             failures.append((switch["alias"], error))
-            print(f"{switch['alias']}: {error}")
+            results.append((switch["name"], error))
         finally:
             runner.close_session()
+    operation_label = arguments.operation.capitalize()
+    for device_name, error in results:
+        if error is None:
+            print(f"{operation_label} to {device_name}: SUCCESS")
+        else:
+            print(f"{operation_label} to {device_name}: FAIL due {error}")
     if arguments.miniusers_target:
         try:
             miniusers_setup()

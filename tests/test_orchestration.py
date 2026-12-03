@@ -82,10 +82,14 @@ class OrchestrationTests(unittest.TestCase):
 
     def test_failure_closes_before_next_switch_and_returns_failure(self):
         FakeSwitch.fail_alias = "RING-S1"
+        output = io.StringIO()
 
-        result = self.run_main(["--sanitize"])
+        with contextlib.redirect_stdout(output):
+            result = self.run_main(["--sanitize"])
 
         self.assertEqual(result, 1)
+        self.assertIn("Sanitize to RING-S1: FAIL due failed", output.getvalue())
+        self.assertIn("Sanitize to RING-S2: SUCCESS", output.getvalue())
         self.assertEqual(
             FakeSwitch.events,
             [
@@ -95,6 +99,15 @@ class OrchestrationTests(unittest.TestCase):
                 ("close", "RING-S2"),
             ],
         )
+
+    def test_success_reports_device_result(self):
+        output = io.StringIO()
+
+        with contextlib.redirect_stdout(output):
+            result = self.run_main(["--reboot", "RING-S2"])
+
+        self.assertEqual(result, 0)
+        self.assertIn("Reboot to RING-S2: SUCCESS", output.getvalue())
 
     def test_no_operation_prints_help_without_running_switches(self):
         output = io.StringIO()

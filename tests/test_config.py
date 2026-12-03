@@ -140,6 +140,7 @@ class ConfigurationTests(unittest.TestCase):
             [step["expect"] for step in steps],
             ["place it", "#", "#"],
         )
+        self.assertEqual(steps[1]["timeout"], 300)
 
     def test_production_rax_reboot_waits_for_confirmation_prompt(self):
         configuration = sanitize_3.load_configuration(

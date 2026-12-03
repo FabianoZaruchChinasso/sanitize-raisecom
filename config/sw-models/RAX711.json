@@ -21,7 +21,7 @@
     ],
     "download": [
       {"expect": "place it", "send": "download backup-config ftp {ftp_host} {ftp_user} {ftp_pass} {filename}"},
-      {"expect": "#", "send": "yes"},
+      {"expect": "#", "send": "yes", "timeout": 300},
       {"expect": "#", "send": "copy backup-config startup-config"}
     ]
   }
