@@ -107,6 +107,7 @@ class OrchestrationTests(unittest.TestCase):
             result = self.run_main(["--reboot", "RING-S2"])
 
         self.assertEqual(result, 0)
+        self.assertIn("=== Operation Summary ===", output.getvalue())
         self.assertIn("Reboot to RING-S2: SUCCESS", output.getvalue())
 
     def test_no_operation_prints_help_without_running_switches(self):

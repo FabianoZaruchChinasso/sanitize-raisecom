@@ -433,6 +433,8 @@ def main(argv=None):
         finally:
             runner.close_session()
     operation_label = arguments.operation.capitalize()
+    if results:
+        print("\n=== Operation Summary ===")
     for device_name, error in results:
         if error is None:
             print(f"{operation_label} to {device_name}: SUCCESS")
